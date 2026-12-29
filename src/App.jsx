@@ -1,0 +1,45 @@
+import ArrowLeftOutline from "./svgs/LeftArrow";
+import ArrowRightOutline from "./svgs/RightArrow";
+
+export default function App() {
+  return (
+    <main className="mt-10">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 justify-between items-center">
+        <div>
+          <h1 className="text-2xl md:text-4xl font-bold">Habits</h1>
+          <p className="text-sm md:text-xl text-black/65 mt-2">
+            Thursday, 24 December · 3 of 4 done today
+          </p>
+        </div>
+        <div className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            className="bg-[#17201a]/10 p-2 rounded-sm cursor-pointer"
+          >
+            <ArrowLeftOutline className="size-6" />
+          </button>
+          <span className="font-bold">19 – 25 Dec</span>
+          <button
+            type="button"
+            className="bg-[#17201a]/10 p-2 rounded-sm cursor-pointer"
+          >
+            <ArrowRightOutline className="size-6" />
+          </button>
+        </div>
+      </div>
+      <div className="flex items-center gap-2 mt-5">
+        <input
+          type="text"
+          className="flex-1 min-w-0 outline-1 bg-white outline-[#cbd3cc] p-2 rounded-xl w-full"
+          placeholder="Add a new habit..."
+        />
+        <button
+          type="button"
+          className="shrink-0 p-1 md:p-2 bg-[#166534] rounded-xl text-white cursor-pointer hover:bg-[#166534]/80 transition-all duration-300"
+        >
+          Add habit
+        </button>
+      </div>
+    </main>
+  );
+}
