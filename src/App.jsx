@@ -36,13 +36,29 @@ export default function App() {
   const handleRemove = (id) => {
     setHabits((prev) => prev.filter((item) => item.id !== id));
   };
+
+  const handleToggle = (habitId, day) => {
+    setHabits((prev) =>
+      prev.map((habit) =>
+        habit.id !== habitId
+          ? habit
+          : {
+              ...habit,
+              done: habit.done.includes(day)
+                ? habit.done.filter((d) => d !== day)
+                : [...habit.done, day],
+            },
+      ),
+    );
+  };
+
   return (
     <main className="mt-10">
       <div className="flex flex-col sm:flex-row sm:justify-between gap-2 justify-between">
         <div>
           <h1 className="text-2xl md:text-4xl font-bold">Habits</h1>
           <p className="text-sm md:text-xl text-black/65 mt-2">
-            Thursday, 24 December · 3 of 4 done today
+            Thursday, 24 December · {habits.length} of 4 done today
           </p>
         </div>
         <div className="flex items-center justify-center gap-3">
@@ -76,7 +92,7 @@ export default function App() {
           Add habit
         </button>
       </form>
-      <Habits habits={habits} handleRemove={handleRemove} />
+      <Habits habits={habits} handleRemove={handleRemove} handleToggle={handleToggle} />
     </main>
   );
 }

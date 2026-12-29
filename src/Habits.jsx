@@ -1,4 +1,4 @@
-export default function Habits({ habits, handleRemove }) {
+export default function Habits({ habits, handleRemove, handleToggle }) {
   const arrOfDays = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"];
   const rowGrid =
     "grid grid-cols-[minmax(140px,1fr)_repeat(7,2.75rem)_2rem] items-center gap-2";
@@ -24,11 +24,21 @@ export default function Habits({ habits, handleRemove }) {
           <div>{habit.name}</div>
           {arrOfDays.map((day) => (
             <button
+              onClick={() => handleToggle(habit.id, day)}
               key={day}
-              className="size-9 mx-auto rounded-lg border border-black/15"
-            />
+              className={`${habit.done.includes(day) ? "bg-[#166534]" : "border-black/15"} size-9 mx-auto rounded-lg border cursor-pointer`}
+            >
+              {habit.done.includes(day) && (
+                <span className="flex justify-center items-center text-white cursor-pointer">
+                  ✓
+                </span>
+              )}
+            </button>
           ))}
-          <button onClick={() => handleRemove(habit.id)} className="mx-auto text-black/40 cursor-pointer">
+          <button
+            onClick={() => handleRemove(habit.id)}
+            className="mx-auto text-black/40 cursor-pointer"
+          >
             ×
           </button>
         </div>
