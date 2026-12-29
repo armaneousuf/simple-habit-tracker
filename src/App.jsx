@@ -1,10 +1,24 @@
+import { useState } from "react";
+import Habits from "./Habits";
 import ArrowLeftOutline from "./svgs/LeftArrow";
 import ArrowRightOutline from "./svgs/RightArrow";
 
 export default function App() {
+  const [habits, setHabits] = useState([
+    {
+      id: 1,
+      name: "Read books",
+      done: [],
+    },
+    {
+      id: 2,
+      name: "Exercise",
+      done: [],
+    },
+  ]);
   return (
     <main className="mt-10">
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between gap-2 justify-between">
         <div>
           <h1 className="text-2xl md:text-4xl font-bold">Habits</h1>
           <p className="text-sm md:text-xl text-black/65 mt-2">
@@ -27,19 +41,20 @@ export default function App() {
           </button>
         </div>
       </div>
-      <div className="flex items-center gap-2 mt-5">
+      <form className="flex items-center gap-2 mt-5">
         <input
           type="text"
           className="flex-1 min-w-0 outline-1 bg-white outline-[#cbd3cc] p-2 rounded-xl w-full"
           placeholder="Add a new habit..."
         />
         <button
-          type="button"
-          className="shrink-0 p-1 md:p-2 bg-[#166534] rounded-xl text-white cursor-pointer hover:bg-[#166534]/80 transition-all duration-300"
+          type="submit"
+          className="shrink-0 px-4 py-2 bg-[#166534] rounded-xl text-white cursor-pointer hover:bg-[#166534]/80 transition-all duration-300"
         >
           Add habit
         </button>
-      </div>
+      </form>
+      <Habits habits={habits}/>
     </main>
   );
 }
