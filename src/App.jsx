@@ -16,6 +16,26 @@ export default function App() {
       done: [],
     },
   ]);
+
+  const [text, setText] = useState("");
+
+  const handleForm = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    setHabits((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+        name: text.trim(),
+        done: [],
+      },
+    ]);
+    setText("");
+  };
+
+  const handleRemove = (id) => {
+    setHabits((prev) => prev.filter((item) => item.id !== id));
+  };
   return (
     <main className="mt-10">
       <div className="flex flex-col sm:flex-row sm:justify-between gap-2 justify-between">
@@ -41,8 +61,10 @@ export default function App() {
           </button>
         </div>
       </div>
-      <form className="flex items-center gap-2 mt-5">
+      <form onSubmit={handleForm} className="flex items-center gap-2 mt-5">
         <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
           type="text"
           className="flex-1 min-w-0 outline-1 bg-white outline-[#cbd3cc] p-2 rounded-xl w-full"
           placeholder="Add a new habit..."
@@ -54,7 +76,7 @@ export default function App() {
           Add habit
         </button>
       </form>
-      <Habits habits={habits}/>
+      <Habits habits={habits} handleRemove={handleRemove} />
     </main>
   );
 }

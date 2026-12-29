@@ -1,4 +1,4 @@
-export default function Habits({ habits }) {
+export default function Habits({ habits, handleRemove }) {
   const arrOfDays = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"];
   const rowGrid =
     "grid grid-cols-[minmax(140px,1fr)_repeat(7,2.75rem)_2rem] items-center gap-2";
@@ -28,7 +28,9 @@ export default function Habits({ habits }) {
               className="size-9 mx-auto rounded-lg border border-black/15"
             />
           ))}
-          <button className="mx-auto text-black/40">×</button>
+          <button onClick={() => handleRemove(habit.id)} className="mx-auto text-black/40 cursor-pointer">
+            ×
+          </button>
         </div>
       ))}
     </div>
