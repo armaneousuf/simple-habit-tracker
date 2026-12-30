@@ -9,11 +9,10 @@ const loadFromLS = () => {
 };
 const options = {
   weekday: "long",
-  year: "numeric",
-  month: "long",
   day: "numeric",
+  month: "long",
 };
-const headerDate = new Date().toLocaleDateString("en-US", options);
+const headerDate = new Date().toLocaleDateString("en-GB", options);
 
 export default function App() {
   const [habits, setHabits] = useState(loadFromLS);
