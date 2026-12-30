@@ -1,23 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Habits from "./Habits";
 import ArrowLeftOutline from "./svgs/LeftArrow";
 import ArrowRightOutline from "./svgs/RightArrow";
 
+const loadFromLS = () => {
+  const saveHabits = localStorage.getItem("habit-tracker");
+  return saveHabits ? JSON.parse(saveHabits) : [];
+};
+
 export default function App() {
-  const [habits, setHabits] = useState([
-    {
-      id: 1,
-      name: "Read books",
-      done: [],
-    },
-    {
-      id: 2,
-      name: "Exercise",
-      done: [],
-    },
-  ]);
+  const [habits, setHabits] = useState(loadFromLS);
 
   const [text, setText] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("habit-tracker", JSON.stringify(habits));
+  }, [habits]);
 
   const handleForm = (e) => {
     e.preventDefault();
@@ -92,7 +90,11 @@ export default function App() {
           Add habit
         </button>
       </form>
-      <Habits habits={habits} handleRemove={handleRemove} handleToggle={handleToggle} />
+      <Habits
+        habits={habits}
+        handleRemove={handleRemove}
+        handleToggle={handleToggle}
+      />
     </main>
   );
 }
