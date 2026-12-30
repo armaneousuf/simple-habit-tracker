@@ -4,6 +4,18 @@ export default function Habits({ habits, handleRemove, handleToggle }) {
   const arrOfDays = getWeekDays();
   const rowGrid =
     "grid grid-cols-[minmax(140px,1fr)_repeat(7,2.75rem)_2rem] items-center gap-2";
+
+  const elapsedKeys = arrOfDays
+    .map((day) => toDateKey(day))
+    .filter((key) => key <= todayKey);
+
+  const totalPossible = habits.length * elapsedKeys.length;
+  const completedCount = habits.reduce((total, habit) => {
+    const doneInThisHabit = elapsedKeys.filter((day) =>
+      habit.done.includes(day),
+    ).length;
+    return total + doneInThisHabit;
+  }, 0);
   return (
     <div className="overflow-x-auto bg-white mt-10 p-4 rounded-xl">
       <div
@@ -51,6 +63,12 @@ export default function Habits({ habits, handleRemove, handleToggle }) {
           </button>
         </div>
       ))}
+
+      <div className="mt-5">
+        <p className="text-sm text-black/70">
+          This week so far: {completedCount} of {totalPossible} check-ins
+        </p>
+      </div>
     </div>
   );
 }

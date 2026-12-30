@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Habits from "./Habits";
 import ArrowLeftOutline from "./svgs/LeftArrow";
 import ArrowRightOutline from "./svgs/RightArrow";
+import { toDateKey } from "./utils/date";
 
 const loadFromLS = () => {
   const saveHabits = localStorage.getItem("habit-tracker");
@@ -18,6 +19,9 @@ export default function App() {
   const [habits, setHabits] = useState(loadFromLS);
   const [text, setText] = useState("");
 
+  const todayKey = toDateKey(new Date());
+  const doneToday = habits.filter((habit) => habit.done.includes(todayKey));
+  
   useEffect(() => {
     localStorage.setItem("habit-tracker", JSON.stringify(habits));
   }, [habits]);
@@ -61,7 +65,7 @@ export default function App() {
         <div>
           <h1 className="text-2xl md:text-4xl font-bold">Habits</h1>
           <p className="text-sm md:text-xl text-black/65 mt-2">
-            {headerDate} · {habits.length} of 4 done today
+            {headerDate} · {doneToday.length} of {habits.length} done today
           </p>
         </div>
         <div className="flex items-center justify-center gap-3">
