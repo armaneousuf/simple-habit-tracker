@@ -7,10 +7,16 @@ const loadFromLS = () => {
   const saveHabits = localStorage.getItem("habit-tracker");
   return saveHabits ? JSON.parse(saveHabits) : [];
 };
+const options = {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+};
+const headerDate = new Date().toLocaleDateString("en-US", options);
 
 export default function App() {
   const [habits, setHabits] = useState(loadFromLS);
-
   const [text, setText] = useState("");
 
   useEffect(() => {
@@ -56,7 +62,7 @@ export default function App() {
         <div>
           <h1 className="text-2xl md:text-4xl font-bold">Habits</h1>
           <p className="text-sm md:text-xl text-black/65 mt-2">
-            Thursday, 24 December · {habits.length} of 4 done today
+            {headerDate} · {habits.length} of 4 done today
           </p>
         </div>
         <div className="flex items-center justify-center gap-3">
