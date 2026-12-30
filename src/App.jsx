@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Habits from "./Habits";
 import ArrowLeftOutline from "./svgs/LeftArrow";
 import ArrowRightOutline from "./svgs/RightArrow";
-import { toDateKey } from "./utils/date";
+import { getWeekDays, toDateKey } from "./utils/date";
 
 const loadFromLS = () => {
   const saveHabits = localStorage.getItem("habit-tracker");
@@ -18,10 +18,12 @@ const headerDate = new Date().toLocaleDateString("en-GB", options);
 export default function App() {
   const [habits, setHabits] = useState(loadFromLS);
   const [text, setText] = useState("");
+  const [weekOffset, setWeekOffset] = useState(0);
 
   const todayKey = toDateKey(new Date());
   const doneToday = habits.filter((habit) => habit.done.includes(todayKey));
-  
+  const arrOfDays = getWeekDays(weekOffset);
+
   useEffect(() => {
     localStorage.setItem("habit-tracker", JSON.stringify(habits));
   }, [habits]);
@@ -70,15 +72,20 @@ export default function App() {
         </div>
         <div className="flex items-center justify-center gap-3">
           <button
+            onClick={() => setWeekOffset((prev) => prev - 1)}
             type="button"
             className="bg-[#17201a]/10 p-2 rounded-sm cursor-pointer"
           >
             <ArrowLeftOutline className="size-6" />
           </button>
-          <span className="font-bold">19 – 25 Dec</span>
+          <span className="font-bold">
+            {arrOfDays[0]} – {arrOfDays[6]}
+          </span>
           <button
+            onClick={() => setWeekOffset((prev) => prev - 1)}
+            disabled={weekOffset >= 0}
             type="button"
-            className="bg-[#17201a]/10 p-2 rounded-sm cursor-pointer"
+            className="bg-[#17201a]/10 p-2 rounded-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ArrowRightOutline className="size-6" />
           </button>
@@ -103,6 +110,7 @@ export default function App() {
         habits={habits}
         handleRemove={handleRemove}
         handleToggle={handleToggle}
+        arrOfDays={arrOfDays}
       />
     </main>
   );

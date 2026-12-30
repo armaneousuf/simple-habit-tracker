@@ -1,7 +1,11 @@
-import { getWeekDays, toDateKey } from "../src/utils/date";
+import { toDateKey } from "../src/utils/date";
 const todayKey = toDateKey(new Date());
-export default function Habits({ habits, handleRemove, handleToggle }) {
-  const arrOfDays = getWeekDays();
+export default function Habits({
+  habits,
+  handleRemove,
+  handleToggle,
+  arrOfDays,
+}) {
   const rowGrid =
     "grid grid-cols-[minmax(140px,1fr)_repeat(7,2.75rem)_2rem] items-center gap-2";
 

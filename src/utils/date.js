@@ -11,9 +11,9 @@ export function addDays(date, n) {
   return copy;
 }
 
-export function getWeekDays() {
+export function getWeekDays(weekOffset = 0) {
   const today = new Date();
-  const start = addDays(today, -((today.getDay() + 1) % 7));
+  const start = addDays(today, -((today.getDay() + 1) % 7) + weekOffset * 7);
   const week = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   return week;
 }
