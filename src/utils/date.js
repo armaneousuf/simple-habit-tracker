@@ -17,3 +17,13 @@ export function getWeekDays(weekOffset = 0) {
   const week = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   return week;
 }
+
+export function formatWeekLabel(weekDays) {
+  const first = weekDays[0];
+  const last = weekDays[6];
+  const mon = (d) => d.toLocaleString("en-GB", { month: "short" });
+
+  return first.getMonth() === last.getMonth()
+    ? `${first.getDate()} - ${last.getDate()} ${mon(last)}`
+    : `${first.getDate()} ${mon(first)} - ${last.getDate()} ${mon(last)}`;
+}

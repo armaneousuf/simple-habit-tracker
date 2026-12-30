@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Habits from "./Habits";
 import ArrowLeftOutline from "./svgs/LeftArrow";
 import ArrowRightOutline from "./svgs/RightArrow";
-import { getWeekDays, toDateKey } from "./utils/date";
+import { getWeekDays, toDateKey, formatWeekLabel } from "./utils/date";
 
 const loadFromLS = () => {
   const saveHabits = localStorage.getItem("habit-tracker");
@@ -78,11 +78,9 @@ export default function App() {
           >
             <ArrowLeftOutline className="size-6" />
           </button>
-          <span className="font-bold">
-            {arrOfDays[0]} – {arrOfDays[6]}
-          </span>
+          <span className="font-bold">{formatWeekLabel(arrOfDays)}</span>
           <button
-            onClick={() => setWeekOffset((prev) => prev - 1)}
+            onClick={() => setWeekOffset((prev) => prev + 1)}
             disabled={weekOffset >= 0}
             type="button"
             className="bg-[#17201a]/10 p-2 rounded-sm cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
