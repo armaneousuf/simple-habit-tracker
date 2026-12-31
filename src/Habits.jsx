@@ -1,4 +1,4 @@
-import { toDateKey } from "../src/utils/date";
+import { toDateKey, getStreak } from "../src/utils/date";
 const todayKey = toDateKey(new Date());
 export default function Habits({
   habits,
@@ -37,36 +37,44 @@ export default function Habits({
         <span />
       </div>
 
-      {habits.map((habit) => (
-        <div
-          key={habit.id}
-          className={`${rowGrid} py-3 border-b border-black/5`}
-        >
-          <div>{habit.name}</div>
-
-          {arrOfDays.map((day) => {
-            const key = toDateKey(day);
-            const isFuture = key > todayKey;
-            const isDone = habit.done.includes(key);
-            return (
-              <button
-                disabled={isFuture}
-                onClick={() => handleToggle(habit.id, key)}
-                key={key}
-                className={`${isDone ? "bg-[#166534] text-white" : "border-black/15"} size-9 mx-auto rounded-lg border cursor-pointer disabled:bg-black/5 disabled:border-transparent disabled:cursor-not-allowed`}
-              >
-                {isDone && "✓"}
-              </button>
-            );
-          })}
-          <button
-            onClick={() => handleRemove(habit.id)}
-            className="mx-auto text-black/40 cursor-pointer"
+      {habits.map((habit) => {
+        const streak = getStreak(habit.done);
+        return (
+          <div
+            key={habit.id}
+            className={`${rowGrid} py-3 border-b border-black/5`}
           >
-            ×
-          </button>
-        </div>
-      ))}
+            <div>
+              {habit.name}
+              {streak > 0 && (
+                <p className="text-xs text-black/50">{streak} - day streak</p>
+              )}
+            </div>
+
+            {arrOfDays.map((day) => {
+              const key = toDateKey(day);
+              const isFuture = key > todayKey;
+              const isDone = habit.done.includes(key);
+              return (
+                <button
+                  disabled={isFuture}
+                  onClick={() => handleToggle(habit.id, key)}
+                  key={key}
+                  className={`${isDone ? "bg-[#166534] text-white" : "border-black/15"} size-9 mx-auto rounded-lg border cursor-pointer disabled:bg-black/5 disabled:border-transparent disabled:cursor-not-allowed`}
+                >
+                  {isDone && "✓"}
+                </button>
+              );
+            })}
+            <button
+              onClick={() => handleRemove(habit.id)}
+              className="mx-auto text-black/40 cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
+        );
+      })}
 
       <div className="mt-5">
         <p className="text-sm text-black/70">

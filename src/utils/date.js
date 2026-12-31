@@ -27,3 +27,16 @@ export function formatWeekLabel(weekDays) {
     ? `${first.getDate()} - ${last.getDate()} ${mon(last)}`
     : `${first.getDate()} ${mon(first)} - ${last.getDate()} ${mon(last)}`;
 }
+
+export function getStreak(doneDates) {
+  let streak = 0;
+  let cursor = new Date();
+  if (!doneDates.includes(toDateKey(cursor))) {
+    cursor = addDays(cursor, -1);
+  }
+  while (doneDates.includes(toDateKey(cursor))) {
+    streak++;
+    cursor = addDays(cursor, -1);
+  }
+  return streak;
+}
